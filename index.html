@@ -238,6 +238,30 @@ footer p{margin:0}
 @media (max-width:820px){.gates{grid-template-columns:1fr}.lane{grid-template-columns:52px repeat(6,minmax(0,1fr))}.cell{font-size:11px}}
 @media (prefers-reduced-motion: reduce){.marquee .track{animation:none;flex-wrap:wrap;width:auto}.marquee .set[aria-hidden]{display:none}.case figure img{transition:none}}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* halftone motif */
+section,footer{position:relative}
+section>.wrap,footer>.wrap{position:relative;z-index:1}
+#about::before,#education::before,#aperture::before,#involvement::before,#interests::before,#contact::before{
+  content:"";position:absolute;pointer-events:none;z-index:0;
+  width:min(48%,600px);top:0;bottom:0;
+  --dot:rgba(196,92,128,.55);
+  background:
+    radial-gradient(circle,var(--dot) 24%,transparent 27%) 0 0/16px 16px,
+    repeating-linear-gradient(90deg,transparent 0 46px,var(--dot) 46px 50px,transparent 50px 118px) 0 0/100% 100%,
+    repeating-linear-gradient(0deg,transparent 0 30px,var(--dot) 30px 33px,transparent 33px 84px) 0 0/100% 100%;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at var(--mx,100%) 50%,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+          mask-image:radial-gradient(ellipse 70% 60% at var(--mx,100%) 50%,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+}
+#about::before{right:0;--mx:100%}
+#education::before{left:0;--mx:0%}
+#involvement::before{right:0;--mx:100%;--dot:rgba(196,92,128,.32);width:min(34%,420px)}
+#interests::before{left:0;--mx:0%;--dot:rgba(11,11,11,.28);width:min(30%,380px)}
+#aperture::before{right:0;--mx:100%;--dot:rgba(240,201,214,.5)}
+#contact::before{left:0;--mx:0%;--dot:rgba(255,255,255,.32);width:min(34%,420px)}
+@media(max-width:720px){
+  #about::before,#education::before,#aperture::before,#involvement::before,#interests::before,#contact::before{width:100%;opacity:.55}
+}
 </style>
 </head>
 <body>
